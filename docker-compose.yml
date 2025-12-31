@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: collabnote_db
+    environment:
+      POSTGRES_USER: collab
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: collabnote
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: collabnote_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@collabnote.com
+      PGADMIN_DEFAULT_PASSWORD: password
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    restart: always
+
+volumes:
+  postgres_data:
